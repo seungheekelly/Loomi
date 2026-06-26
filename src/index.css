@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper text-ink font-serif;
+  }
+  ::selection {
+    background: rgba(176, 125, 74, 0.22);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-paper shadow-soft hover:bg-ink/90 active:scale-[0.99];
+  }
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-ink/5;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-white/60 text-ink hover:border-ink/30 hover:bg-white;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink-faint focus:border-accent-soft focus:ring-2 focus:ring-accent-soft/20;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-soft;
+  }
+}
+
+/* TipTap editor surface */
+.ProseMirror {
+  @apply min-h-[60vh] outline-none;
+}
+.ProseMirror:focus {
+  outline: none;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-ink-faint;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.ProseMirror h1 {
+  @apply mt-8 mb-3 font-display text-3xl font-semibold;
+}
+.ProseMirror h2 {
+  @apply mt-7 mb-2.5 font-display text-2xl font-semibold;
+}
+.ProseMirror h3 {
+  @apply mt-6 mb-2 font-display text-xl font-semibold;
+}
+.ProseMirror p {
+  @apply my-3 leading-8 text-[1.075rem];
+}
+.ProseMirror ul {
+  @apply my-3 list-disc pl-6 leading-8;
+}
+.ProseMirror ol {
+  @apply my-3 list-decimal pl-6 leading-8;
+}
+.ProseMirror blockquote {
+  @apply my-4 border-l-2 border-accent-soft/60 pl-4 italic text-ink-soft;
+}
+.ProseMirror code {
+  @apply rounded bg-ink/5 px-1.5 py-0.5 font-mono text-[0.9em];
+}
+.ProseMirror pre {
+  @apply my-4 overflow-x-auto rounded-xl bg-ink p-4 text-paper;
+}
+.ProseMirror pre code {
+  @apply bg-transparent p-0 text-paper;
+}
+.ProseMirror a {
+  @apply text-accent underline underline-offset-2;
+}
